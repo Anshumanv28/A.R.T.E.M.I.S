@@ -7,12 +7,13 @@ here so they survive independently of whether that offer is ever answered.
 
 ## Manual (GitHub UI, not code — I can't do these, need you)
 
-- [ ] **Social preview image.** Repo currently uses the GitHub default (bare repo
-      look when linked anywhere). Settings -> General -> Social preview. Upload
-      1280x640, with the project name + one-line description on it.
-- [ ] **About panel website/demo link.** Repo's About panel has no link. Point it
-      at the HTTPS demo URL once that exists (see below) — this is the first place
-      a new visitor looks for "try it now."
+- [x] **Social preview image.** Done via Chrome automation 2026-11-30: built an
+      HTML card (dark/teal, project name + one-line tagline + tech stack strip),
+      rendered it in a real browser at 1280x640, cropped with `zoom`, uploaded to
+      Settings -> General -> Social preview. Live on the repo now.
+- [ ] **About panel website/demo link.** Deferred along with the HTTPS demo link
+      below — user chose to leave this blank for now rather than point it at the
+      HTTP-only demo. Revisit once the HTTPS link exists.
 
 ## Code / docs fixes
 
