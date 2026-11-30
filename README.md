@@ -56,6 +56,30 @@ supervisor.register_agent("sql_query", build_sql_agent(config, registry, system_
 
 ---
 
+## Why A.R.T.E.M.I.S. over a vector-only RAG stack?
+
+Most RAG tools (RAGFlow, AnythingLLM, a bare LangGraph example) stop at semantic
+search over chunks. That falls flat on questions that depend on *relationships*
+between facts spread across documents — plain vector similarity has no way to
+connect them. For example, given three unrelated documents stating "Project
+Apollo is managed by Team Alpha," "Team Alpha reports to Director Sarah," and
+"Project Apollo uses PostgreSQL," ask:
+
+> *Which services are used by projects managed by teams reporting to Sarah?*
+
+A.R.T.E.M.I.S.'s `search_documents(search_mode="graph")` traverses
+`Sarah → Team Alpha → Project Apollo → PostgreSQL` through a Neo4j-backed
+knowledge graph built during ingestion — see `scripts/demo_graphrag.py` for this
+exact scenario run end-to-end. Vector search alone retrieves the three
+documents; it doesn't connect them.
+
+That multi-hop retrieval mode, combined with the Supervisor's per-query routing
+across semantic / keyword / hybrid / graph search (plus ingestion, collection
+management, and web search) through one classification call, is the concrete
+answer to "why this and not another RAG framework" — not a longer feature list.
+
+---
+
 ## What's built
 
 ### RAG layer
