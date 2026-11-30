@@ -34,6 +34,12 @@ def shared_embedder():
 
 @pytest.fixture
 def multi_collection_registry(monkeypatch, shared_embedder):
+    # Indexer.__init__ requires a truthy qdrant_url before it ever constructs a
+    # QdrantClient, even though that client is monkeypatched below to an
+    # in-memory stand-in that ignores its args -- CI runs with no QDRANT_URL
+    # secret by design, so without this the fixture's own Indexer(...) calls
+    # (and create_collection's _wire_collection_for_search) raise ValueError.
+    monkeypatch.setenv("QDRANT_URL", "http://localhost:6333")
     monkeypatch.setattr("artemis.rag.core.indexer.QdrantClient", _in_memory_qdrant_client)
     monkeypatch.setattr("artemis.rag.tools.create_collection_tool", lambda name, embedding_dim=None: True)
     monkeypatch.setattr("artemis.rag.tools.delete_collection_tool", lambda name, confirm=False: bool(confirm))
